@@ -24,7 +24,7 @@ const PROJECTS_DATA = {
       "category": "3D Industrial",
       "year": "2024",
       "thumbnail": "material/miniaturas/03_ONGAS.jpg",
-      "video": "https://vimeo.com/1255804852",
+      "video": "https://vimeo.com/1255805444",
       "link": "player.html?id=03_ongas"
     },
     {
@@ -33,7 +33,7 @@ const PROJECTS_DATA = {
       "category": "VFX & Tracking 3D",
       "year": "2024",
       "thumbnail": "material/miniaturas/los bronces.jpg",
-      "video": "https://vimeo.com/1255857281",
+      "video": "https://vimeo.com/1255804852",
       "link": "player.html?id=06_los_bronces"
     },
     {
@@ -87,7 +87,7 @@ const PROJECTS_DATA = {
       "category": "Producto 3D",
       "year": "2024",
       "thumbnail": "material/miniaturas/09_SUBLIMABLE_VIFLUX.jpg",
-      "video": "https://vimeo.com/1255805444",
+      "video": "https://vimeo.com/1255857281",
       "link": "player.html?id=09_sublimable_viflux"
     },
     {
@@ -143,7 +143,7 @@ const PROJECTS_DATA = {
       "category": "3D Industrial",
       "year": "2024",
       "thumbnail": "material/miniaturas/03_ONGAS.jpg",
-      "video": "https://vimeo.com/1255804852",
+      "video": "https://vimeo.com/1255805444",
       "link": "player.html?id=03_ongas"
     },
     {
@@ -152,7 +152,7 @@ const PROJECTS_DATA = {
       "category": "VFX & Tracking 3D",
       "year": "2024",
       "thumbnail": "material/miniaturas/los bronces.jpg",
-      "video": "https://vimeo.com/1255857281",
+      "video": "https://vimeo.com/1255804852",
       "link": "player.html?id=06_los_bronces"
     },
     {
@@ -206,7 +206,7 @@ const PROJECTS_DATA = {
       "category": "Producto 3D",
       "year": "2024",
       "thumbnail": "material/miniaturas/09_SUBLIMABLE_VIFLUX.jpg",
-      "video": "https://vimeo.com/1255805444",
+      "video": "https://vimeo.com/1255857281",
       "link": "player.html?id=09_sublimable_viflux"
     },
     {
