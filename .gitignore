@@ -1,0 +1,27 @@
+# Plantillas originales exportadas de Stitch (no usadas en producción)
+portfolio_home_screen/
+eloy_lopez_-_creative_process/
+success_confirmation_screen/
+
+# Logos fuente (ya procesados en assets/img/)
+material/eloy-logo.jpg
+material/eloy-logo.png
+material/eloy-logo1.png
+
+# Duplicados y miniaturas no utilizadas en projects.json
+material/03_ONGAS_lofi.mp4
+material/miniaturas/08_RCS Chat Activación Android_Online_20_10.00_00_09_11.Still003.png
+material/miniaturas/BECARIO_HD.00_00_24_02.Still002.png
+material/miniaturas/BECARIO_HD.00_00_53_21.Still003.png
+material/miniaturas/personal 2.png
+material/miniaturas/personal 3.png
+material/miniaturas/personal.png
+
+# Si vas a alojar los videos en un servicio externo (Cloudflare R2, Bunny, Vimeo),
+# descomenta la siguiente línea para no subir los .mp4 a GitHub:
+# material/*.mp4
+
+# Sistema y editores
+Thumbs.db
+.DS_Store
+desktop.ini

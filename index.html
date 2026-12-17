@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eloy Lopez | Generalist 2D 3D</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/globals.css">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#CCFF02",
+                        "background-dark": "#0A0A0B",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-dark text-white selection:bg-primary/30">
+    <div id="app" class="relative w-full min-h-screen overflow-x-hidden">
+        <!-- Global Header -->
+        <header
+            class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-background-dark/70 border-b border-white/[0.06]">
+            <div class="w-full flex items-center justify-between px-4 md:px-6 py-4">
+                <a href="#" data-view="home" class="nav-brand flex items-center gap-3 group">
+                    <img src="assets/img/eloy-mark.png" alt="Eloy Lopez"
+                        class="h-5 md:h-6 w-auto transition-transform duration-300 group-hover:scale-105" />
+                    <span class="hidden sm:inline-block h-3.5 w-px bg-white/15"></span>
+                    <span
+                        class="hidden sm:inline-block text-white/50 text-[9px] font-bold uppercase tracking-[0.22em]">Generalist
+                        2D 3D</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8">
+                    <a class="nav-item text-xs font-bold tracking-[0.18em] uppercase text-primary transition-colors"
+                        data-view="home" href="#">Home</a>
+                    <a class="nav-item text-xs font-bold tracking-[0.18em] uppercase text-white/40 hover:text-white transition-colors"
+                        data-view="work" href="#">Work</a>
+                    <a class="nav-item text-xs font-bold tracking-[0.18em] uppercase text-white/40 hover:text-white transition-colors"
+                        data-view="process" href="#">Process</a>
+                    <a class="nav-item text-xs font-bold tracking-[0.18em] uppercase text-white/40 hover:text-white transition-colors"
+                        data-view="contact" href="#">Contact</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Home View -->
+        <div id="view-home" class="view active">
+            <main class="pt-[61px] pb-24 md:pt-[61px] md:pb-0 w-full">
+                <!-- Hero Section -->
+                <section class="w-full">
+                    <div
+                        class="relative h-[34vh] min-h-[260px] md:h-[52vh] md:min-h-[400px] w-full overflow-hidden border-b border-white/10">
+                        <div class="absolute inset-0 z-0">
+                            <video autoplay muted loop playsinline poster="material/miniaturas/01_DANICH.jpg"
+                                class="h-full w-full object-cover">
+                                <source src="material/01_DANICH.mp4" type="video/mp4" />
+                            </video>
+                            <div class="absolute inset-0 cinematic-gradient"></div>
+                        </div>
+                        <div class="relative z-10 flex h-full flex-col justify-end px-4 pb-5 md:px-6 md:pb-8">
+                            <div class="flex items-end justify-between gap-4">
+                                <div class="space-y-2 md:space-y-3">
+                                    <h1>
+                                        <img src="assets/img/eloy-logo.png" alt="Eloy Lopez — Motion Design"
+                                            class="h-12 sm:h-14 md:h-20 w-auto drop-shadow-[0_8px_24px_rgba(0,0,0,0.65)]" />
+                                    </h1>
+                                    <p class="text-white/60 text-[8px] md:text-[10px] font-medium tracking-[0.22em] uppercase">
+                                        Eloy Lopez • Audiovisual
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Featured Projects -->
+                <section class="pt-6 pb-0 md:pt-8">
+                    <div class="px-4 md:px-6 flex items-end justify-between mb-4 md:mb-6">
+                        <div>
+                            <h2 class="text-lg md:text-2xl font-bold text-white tracking-tight">Featured Projects</h2>
+                            <p class="text-white/40 text-[9px] md:text-xs uppercase tracking-widest mt-0.5">V3 Curated
+                                Selection
+                            </p>
+                        </div>
+                    </div>
+                    <div id="featured-projects-container"
+                        class="flex overflow-x-auto gap-0 px-0 hide-scrollbar snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-0 md:overflow-visible border-t border-white/10">
+                        <!-- Projects will be injected here -->
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- Clips Feed View -->
+        <div id="view-work" class="view hidden">
+            <div class="hidden md:block w-full px-6 pt-24 pb-6 border-b border-white/10">
+                <span class="text-primary font-bold text-xs uppercase tracking-[0.3em]">Portfolio</span>
+                <h2 class="text-3xl font-extrabold tracking-tight mt-1">All Works</h2>
+            </div>
+            <main id="work-feed-container"
+                class="h-screen w-full overflow-y-auto snap-y snap-mandatory hide-scrollbar md:h-auto md:overflow-visible md:snap-none md:w-full md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-0">
+                <!-- Clips will be injected here -->
+            </main>
+        </div>
+
+        <!-- Creative Process View -->
+        <div id="view-process" class="view hidden">
+            <main class="w-full pt-24 pb-32 px-4 md:px-6 md:pt-28 md:pb-16">
+                <h2 class="text-4xl md:text-5xl font-extrabold leading-tight mb-10">Creative<br /><span
+                        class="text-white/40">Process</span></h2>
+                <div class="space-y-12 relative">
+                    <div class="absolute left-6 top-10 bottom-0 w-0.5 bg-primary/20"></div>
+                    <!-- Step 1 -->
+                    <div class="relative pl-16">
+                        <div
+                            class="absolute left-0 top-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center marker-glow z-10 border-2 border-background-dark">
+                            <span class="material-symbols-outlined text-background-dark">lightbulb</span>
+                        </div>
+                        <h3 class="text-xl font-bold">01. Discovery</h3>
+                        <p class="text-white/50 text-sm md:text-base mt-2 leading-relaxed">Every project starts with a
+                            spark. Deep dive into brand identity and visual concepts.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="relative pl-16">
+                        <div
+                            class="absolute left-0 top-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center marker-glow z-10 border-2 border-background-dark">
+                            <span class="material-symbols-outlined text-background-dark">videocam</span>
+                        </div>
+                        <h3 class="text-xl font-bold">02. Production</h3>
+                        <p class="text-white/50 text-sm md:text-base mt-2 leading-relaxed">Precision on set. Using
+                            high-end lighting and industry-standard gear.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="relative pl-16">
+                        <div
+                            class="absolute left-0 top-0 w-12 h-12 bg-primary rounded-full flex items-center justify-center marker-glow z-10 border-2 border-background-dark">
+                            <span class="material-symbols-outlined text-background-dark">auto_fix_high</span>
+                        </div>
+                        <h3 class="text-xl font-bold">03. Post-Production</h3>
+                        <p class="text-white/50 text-sm md:text-base mt-2 leading-relaxed">Where the magic happens.
+                            Color grading, sound design, and VFX.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Contact View -->
+        <div id="view-contact" class="view hidden">
+            <main class="min-h-screen w-full flex items-center justify-center px-4 md:px-6 pt-20 pb-28 md:py-20">
+                <div class="text-center w-full">
+                    <div class="size-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="material-symbols-outlined text-3xl text-primary">alternate_email</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-4">Let's create the next masterpiece.</h2>
+                    <p class="text-white/50 mb-10 max-w-[320px] mx-auto">Available for commissions and high-end
+                        collaborations worldwide.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="mailto:lopezeloyagustin@gmail.com"
+                            class="w-full py-4 sm:py-5 rounded-2xl bg-primary text-background-dark font-extrabold button-shadow hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined">alternate_email</span>
+                            Email
+                        </a>
+                        <a href="https://wa.me/5493435086752" target="_blank" rel="noopener noreferrer"
+                            class="w-full py-4 sm:py-5 rounded-2xl bg-white/10 text-white font-extrabold border border-white/10 hover:bg-white/15 active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined">chat</span>
+                            WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Mobile Navigation Bar -->
+        <nav aria-label="Navegación móvil"
+            class="md:hidden fixed bottom-0 inset-x-0 z-50 h-[84px] flex items-center justify-around px-6 glass-nav pb-4">
+            <a class="nav-item flex flex-col items-center gap-1 text-primary" data-view="home" href="#">
+                <span class="material-symbols-outlined fill-1">home</span>
+                <span class="text-[9px] font-bold tracking-widest">HOME</span>
+            </a>
+            <a class="nav-item flex flex-col items-center gap-1 text-white/30 hover:text-white transition-colors"
+                data-view="work" href="#">
+                <span class="material-symbols-outlined">collections</span>
+                <span class="text-[9px] font-bold tracking-widest">WORK</span>
+            </a>
+            <a class="nav-item flex flex-col items-center gap-1 text-white/30 hover:text-white transition-colors"
+                data-view="process" href="#">
+                <span class="material-symbols-outlined">rebase_edit</span>
+                <span class="text-[9px] font-bold tracking-widest">PROCESS</span>
+            </a>
+            <a class="nav-item flex flex-col items-center gap-1 text-white/30 hover:text-white transition-colors"
+                data-view="contact" href="#">
+                <span class="material-symbols-outlined">mail</span>
+                <span class="text-[9px] font-bold tracking-widest">CONTACT</span>
+            </a>
+        </nav>
+    </div>
+    <script src="assets/data/projects.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>

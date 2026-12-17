@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Proyecto | Eloy Lopez Portfolio</title>
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/css/player.css" />
+</head>
+
+<body>
+    <header class="player-header">
+        <a href="index.html" class="back-button" aria-label="Volver al inicio">
+            <span class="material-symbols-outlined">arrow_back</span>
+        </a>
+        <div class="min-w-0 flex-1">
+            <p id="player-meta" class="project-category font-bold text-[10px] sm:text-xs tracking-widest uppercase"></p>
+            <h1 id="player-title" class="text-lg sm:text-2xl font-extrabold tracking-tight uppercase truncate"></h1>
+        </div>
+    </header>
+
+    <main id="player-stage" class="player-stage">
+        <video id="player-video" controls autoplay muted loop playsinline class="hidden">
+            Tu navegador no soporta la reproducción de video.
+        </video>
+    </main>
+
+    <script src="assets/data/projects.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            const all = [...PROJECTS_DATA.work, ...PROJECTS_DATA.featured];
+            const project = all.find(p => p.id === id) || PROJECTS_DATA.work[0];
+
+            if (!project) return;
+
+            document.title = `${project.title} | Eloy Lopez Portfolio`;
+            document.getElementById('player-meta').textContent = `${project.category} • ${project.year}`;
+            document.getElementById('player-title').textContent = project.title;
+
+            const vimeoMatch = project.video && project.video.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+            const stage = document.getElementById('player-stage');
+            const video = document.getElementById('player-video');
+
+            if (vimeoMatch) {
+                const iframe = document.createElement('iframe');
+                iframe.src = `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&muted=1&loop=1&title=0&byline=0&portrait=0`;
+                iframe.title = project.title;
+                iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+                iframe.allowFullscreen = true;
+                stage.appendChild(iframe);
+            } else {
+                video.classList.remove('hidden');
+                video.poster = encodeURI(project.thumbnail);
+                video.src = encodeURI(project.video);
+            }
+        });
+    </script>
+</body>
+
+</html>
